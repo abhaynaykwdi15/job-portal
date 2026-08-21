@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="page-heading mb-4"><span class="section-label">Start moving</span><h1 class="mt-2">Create your account</h1><p>One profile for discovering better work and meeting great teams.</p></div>
+      <form class="card p-4" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Register</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

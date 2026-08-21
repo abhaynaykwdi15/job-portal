@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8">
+      <h2>{{ job.title }}</h2>
+      <p>{{ job.company.company_name }} — {{ job.location }}</p>
+      <p><strong>Salary:</strong> {{ job.salary }}</p>
+      <p><strong>Type:</strong> {{ job.job_type }}</p>
+      <h4>Description</h4>
+      <p>{{ job.description }}</p>
+      <h4>Responsibilities</h4>
+      <p>{{ job.responsibilities }}</p>
+      <h4>Requirements</h4>
+      <p>{{ job.requirements }}</p>
+    </div>
+    <div class="col-md-4">
+      {% if user.is_authenticated %}
+        {% if applied %}
+          <div class="alert alert-success">You have applied for this job</div>
+        {% else %}
+          <form method="post" action="/jobs/{{ job.pk }}/apply/" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-2">
+              <label>Resume (PDF)</label>
+              <input type="file" name="resume" class="form-control">
+            </div>
+            <div class="mb-2">
+              <label>Cover Letter</label>
+              <textarea name="cover_letter" class="form-control"></textarea>
+            </div>
+            <button class="btn btn-primary">Apply Now</button>
+          </form>
+        {% endif %}
+      {% else %}
+        <p><a href="/accounts/login/">Login</a> to apply.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
