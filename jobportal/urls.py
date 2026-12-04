@@ -10,6 +10,7 @@ urlpatterns = [
     path('', jobs_views.home, name='home'),
     path('about/', jobs_views.about, name='about'),
     path('contact/', jobs_views.contact, name='contact'),
+    path('companies/', jobs_views.companies, name='companies'),
     path('accounts/', include('accounts.urls')),
     path('jobs/', include('jobs.urls')),
     path('applications/', include('applications.urls')),
